@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Clip Pilot – quay lại ứng dụng</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Đang chuyển về Clip Pilot…</h1>
+<p>Trang này chỉ chuyển kết quả đăng nhập về ứng dụng Clip Pilot đang chạy trên máy của bạn. Không có dữ liệu nào được lưu ở đây.</p>
+<p>Nếu trang không tự chuyển: hãy chắc Clip Pilot đang mở trên máy này, rồi bấm <a id="go" href="#">tiếp tục</a>.</p>
+<p class="muted">Forwarding the sign-in result to Clip Pilot on this computer. If nothing happens, make sure Clip Pilot is open and click the link above.</p>
+<script>
+  // Clip Pilot listens on this computer only (127.0.0.1, port 8100).
+  var target = "http://127.0.0.1:8100/api/oauth/callback" + window.location.search;
+  document.getElementById("go").href = target;
+  if (window.location.search.indexOf("state=") >= 0) window.location.replace(target);
+</script>
+</body></html>
